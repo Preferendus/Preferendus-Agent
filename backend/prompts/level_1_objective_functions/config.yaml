@@ -1,0 +1,16 @@
+name: level_1_objective_functions
+description: Build simple approximate objective and performance formulas from a decision-model brief.
+owner: Data Science Team
+tags:
+  - optimization
+  - objective-functions
+  - preliminary-modeling
+created_at: 2026-10-08
+environments:
+  development: v0.1.0
+  test: v0.1.0
+  production: v0.1.0
+versions:
+  - version: v0.1.0
+    status: active
+    notes: Initial level-1 formula builder with explicit assumptions, units, provenance, and structural-engineering limitations.

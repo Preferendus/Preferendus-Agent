@@ -1,0 +1,16 @@
+name: extract_preference_curves
+description: Interpret stakeholder preferences and elicitation-agent instructions into graphable curves using structured output.
+owner: Data Science Team
+tags:
+  - optimization
+  - preferences
+  - curves
+created_at: 2026-10-23
+environments:
+  development: v0.4.0
+  test: v0.4.0
+  production: v0.4.0
+versions:
+  - version: v0.4.0
+    status: active
+    notes: Display supported explicit or model-derived x-axis bounds and omit numeric endpoint labels for uncertain qualitative sketch domains.

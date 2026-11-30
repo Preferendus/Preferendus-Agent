@@ -1,0 +1,64 @@
+[project]
+name = "imap-showcase-demo"
+version = "0.0.1"
+description = "Two-objective IMAP preference optimization showcase – Python API backend"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "numpy>=2.0.0",
+    "scipy>=1.18.0",
+    "pydantic>=2.13.4",
+    "openai>=2.53.0",
+    "pyyaml>=6.0.0",
+    "jinja2>=3.1.0",
+    "sympy>=1.14.0",
+    "antlr4-python3-runtime>=4.11,<4.12",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27.0",
+    "ruff>=0.7.3",
+    "pytest>=8.3.3",
+    "matplotlib>=3.11.2",
+    "ipykernel>=7.4.0",
+]
+
+[tool.ruff]
+lint.select = [
+    "E", # pycodestyle errors
+    "W", # pycodestyle warnings
+    "F", # pyflakes
+    "I", # isort
+    "C", # flake8-comprehensions
+    "B", # flake8-bugbear
+    "C90", # mccabe, complexity,
+    "S", # safety
+    "A", # built-in
+    "D", # docstrings
+]
+
+lint.ignore = [
+    "D203", # 1 blank line required before class docstring
+    "D213", # Multi-line docstring summary should start at the second line
+    "E501", # Line too long
+    "C901" # Too complex
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["numpy", "scipy", "fastapi", "uvicorn"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.pyrefly]
+project-includes = ["src", "tests"]
+search-path = ["."]

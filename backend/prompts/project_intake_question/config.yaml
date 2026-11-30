@@ -1,0 +1,16 @@
+name: project_intake_question
+description: Prompt that asks the user to describe their project context and goals.
+owner: Data Science Team
+tags:
+  - copilot
+  - intake
+  - discovery
+created_at: 2026-08-11
+environments:
+  development: v0.5.0
+  test: v0.5.0
+  production: v0.5.0
+versions:
+  - version: v0.5.0
+    status: active
+    notes: Initial intake prompt for project discovery.

@@ -1,0 +1,15 @@
+name: preference_dictionary
+description: User-friendly ODESYS/FIVES terminology and mathematical notation guidance.
+owner: Data Science Team
+tags:
+  - optimization
+  - preferences
+created_at: 2026-09-29
+environments:
+  development: v0.1.0
+  test: v0.1.0
+  production: v0.1.0
+versions:
+  - version: v0.1.0
+    status: active
+    notes: Extracted terminology guidance from ODSYS_general_agent.

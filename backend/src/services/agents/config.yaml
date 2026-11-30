@@ -1,0 +1,55 @@
+family:
+  odesys_collector:
+  - primary_node: elicitation_agent
+  - transitions: []
+
+
+nodes:
+  reflective_graph_builder:
+    kind: agent
+    family: odesys_collector
+    prompt: reflective_graph_builder
+    description: Build valid preference-curve, objective, or GA actions from interview context.
+    status_label: Building the preference model
+    model: gpt-6-luna
+    widget_tools:
+      # - create_graph_widget
+      - remove_graph_widget
+      - focus_widget
+      - create_graph_from_state_widget
+      - update_graph_marker_on_line_widget
+  elicitation_agent:
+    kind: agent
+    family: odesys_collector
+    prompt: ellicitation_advice
+    description: Elicit and structure stakeholder preferences for multi-objective decisions.
+    status_label: Exploring preferences
+    model: gpt-6-astra
+    tools:
+      - elicitation_context_builder
+      - level_1_objective_functions
+      - solver_agent
+  solver_agent:
+    kind: tool
+    family: odesys_collector
+    prompt: solver_agent
+    description: Run seeded random search on the current collected preference state when the user requests optimization. Refresh elicitation context first if needed. Requires bounded decision variables, numeric static inputs, complete preference points and confirmed weights summing to 1. Formula symbols match variable abbreviations; objective-function names match curve names. Reconciles naming mismatches without inventing missing data. Generates 1000 designs with seed 42, including decision-variable bounds, and removes duplicates before evaluation. Boundary designs may fail model checks. RandomSearchSolver excludes nonfinite outputs, outcomes outside supplied preference points, and designs failing recorded objective constraints. Constraints must map names to objects with objective (function name), operator (<=, >=, <, >, ==), and numeric value. Uses preference_score and a_fine_aggregator to score the retained population once and prints the retained designs ranked best to worst. Results satisfy only the supplied model checks and are not proof of engineering feasibility or a global optimum. No bridge-specific load check is applied.
+    status_label: Validating, debugging, and solving the preference model
+    model: gpt-6-luna
+    tools:
+      - elicitation_context_builder
+      - level_1_objective_functions
+  level_1_objective_functions:
+    kind: tool
+    family: odesys_collector
+    prompt: level_1_objective_functions
+    description: Build a simple approximate objective formula. Pass arguments with a required outcome describing exactly what to calculate, plus outcome_definition, output_unit, decision_variables, fixed_inputs, constraints, requested_use, and assumption_policy when known.
+    status_label: Building a preliminary objective function
+    model: gpt-6-luna
+  elicitation_context_builder:
+    kind: tool
+    family: odesys_collector
+    prompt: context_builder_agent/elicitation_agent
+    description: Build structured preference context from the interview and current state. Normally batch substantive changes. For solver debugging, pass requested_updates with exact field paths, corrections, reasons, and supporting evidence; apply only justified corrections and preserve unrelated data.
+    status_label: Updating preference context
+    model: gpt-6-luna

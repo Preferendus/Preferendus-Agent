@@ -1,0 +1,36 @@
+# Local environment and configuration
+.venv/
+.env
+
+# Generated Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Tool output
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+test_dump_*
+
+# Node.js dependencies and logs
+node_modules/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Next.js output
+.next/
+out/
+next-env.d.ts
+
+# TypeScript and JavaScript build output
+*.tsbuildinfo
+dist/
+build/
+coverage/
+
+

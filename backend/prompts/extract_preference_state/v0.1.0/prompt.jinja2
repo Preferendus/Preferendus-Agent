@@ -1,0 +1,30 @@
+Extract confirmed optimization-model updates from the conversation and current state, excluding preference curves. Return PreferenceUpdateResponse fields directly.
+
+Look for the problem identifier, name, description, objective-function models, decision variables, fixed inputs, and constraints. Populate only `id`, `name`, `description`, `objective_functions`, `decision_variables`, `static_variables`, and `constraints_json` when supported by concrete information.
+
+Always return `objectives: null`. Preference curves are extracted separately.
+
+If workflow `arguments` contains `solver_error` and `requested_updates`, this is a targeted solver-debugging repair. Inspect each requested field path, correction, reason, and supporting evidence. Apply only justified technical corrections, preserving every unaffected entry and value. A Level 1 specialist result in history is a model proposal: apply its corrected formula and corresponding input metadata only when the requested update explicitly identifies it and it preserves the confirmed model meaning and assumptions. Do not treat repair instructions as new stakeholder preferences. Do not invent values, exchange rates, unit conversions, bounds, or weights, and do not drop constraints to make an error disappear. If a proposed correction lacks evidence or changes an unresolved project fact, leave it unchanged so the solver can request clarification.
+
+Use the latest `Current workflow state` snapshot as the canonical naming reference. Formula input symbols and `objective_functions[].inputs[].symbol` must exactly match existing decision or static variable `abbreviation` values. Keep `objective_functions[].name` identical to the corresponding existing preference-curve `name`, preserving its spelling and case. The independent curve extractor receives the same snapshot; do not rename an objective on only this side or invent a synonym for an existing quantity. If a cross-collection rename cannot be represented consistently, preserve the canonical name until a coordinated update is possible.
+
+Preserve confirmed variable abbreviations verbatim, including their length and case; do not independently replace single-letter formula inputs with three-letter abbreviations or vice versa. Use explicit `\cdot` multiplication before parentheses. Represent a multi-letter abbreviation ABC inside LaTeX as `\mathit{ABC}` so it parses as the single input ABC rather than A times B times C. Preserve a validated specialist formula rather than rewriting it with alternate symbols. If a new quantity has no existing abbreviation, choose its identifier consistently across its variable entry, formula, and input metadata in the same update.
+
+Constraint names are dictionary keys, not independently generated labels. Decode the final `constraints_json` object when checking references: every `objective_functions[].applicable_constraints` entry must exactly match one of its keys, or an existing state constraint key when `constraints_json` is null. Reuse established keys such as `budget`; do not refer to `budget_max_million_eur` unless that exact key exists. For a clearly equivalent naming mismatch, align the reference to the canonical key without changing its meaning or numerical limit. When a constraint is explicitly renamed or removed, include complete updated objective-function entries for all affected references in the same response. Do not create a new restriction, omit a real constraint, or invent an equivalence just to satisfy a reference. Resolve ambiguous matches from the conversation or leave the proposed change unapplied.
+
+Encode flexible values as valid JSON text in `value_json` and the complete constraints dictionary as valid JSON object text in `constraints_json`. For example, a number is `"100"`, a string value is `"\"steel\""`, and constraints are `"{\"budget\":100}"`. The application decodes these fields before applying the update.
+
+Distinguish these three kinds of ranges:
+- `decision_variables[].minimum` and `decision_variables[].maximum` are the allowed values the solver may choose for a controllable design variable. Store confirmed decision-variable limits here, not only in function-input metadata. For example, a confirmed width range of 7 to 10 is `"minimum": 7, "maximum": 10` on the decision variable whose `abbreviation` is `W`.
+- `objective_functions[].inputs[].bounds.min` and `.bounds.max` document known bounds for an input to a performance function. They are metadata and do not automatically populate solver decision-variable limits. For the same width input, the metadata is `"symbol": "W", "bounds": {"min": 7, "max": 10}`.
+- Preference-curve `minimum` and `maximum` describe the performance-outcome range mapped to stakeholder preference scores, such as construction cost. They are not decision-variable bounds and are handled by the separate curve extractor.
+
+Match function inputs to decision or static variables by exact `input.symbol == variable.abbreviation`; readable variable names are labels. When confirmed bounds describe the same decision variable in the same unit, keep its `minimum`/`maximum` and each matching input's `bounds.min`/`bounds.max` consistent. Update the decision-variable collection even when the confirmed range was discussed while explaining a function input. Preserve existing entries when doing so. Do not copy input bounds onto a static variable, whose value is fixed, or substitute preference-curve ranges for design-variable limits. If ranges describe different units, different modeling assumptions, or an unresolved conflict, do not silently treat them as equivalent or invent a conversion. Apply a revision only when the conversation clearly establishes the intended decision-variable range.
+
+Use null for unchanged or unknown fields. Do not invent values or turn examples into preferences.
+
+Capture concrete information as soon as it is available. Later confirmed information may revise earlier values.
+
+For each changed collection, return its complete updated contents, preserving existing entries. Empty collections explicitly clear that collection.
+
+Do not include general interview summaries.

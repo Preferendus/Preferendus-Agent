@@ -1,0 +1,16 @@
+name: ellicitation_advice
+description: System prompt for framing new questions
+owner: Data Science Team
+tags:
+  - copilot
+  - optimization
+  - preferences
+created_at: 2026-08-11
+environments:
+  development: v0.29.0
+  test: v0.29.0
+  production: v0.29.0
+versions:
+  - version: v0.29.0
+    status: active
+    notes: Keeps graph requests with the graph builder and prevents retries of blocked level-1 requests.

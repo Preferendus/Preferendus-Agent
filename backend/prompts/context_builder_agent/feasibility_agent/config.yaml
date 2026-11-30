@@ -1,0 +1,16 @@
+name: context builder feasibility
+description: System prompt for framing new questions
+owner: Data Science Team
+tags:
+  - copilot
+  - optimization
+  - preferences
+created_at: 2026-09-21
+environments:
+  development: v0.1.0
+  test: v0.1.0
+  production: v0.1.0
+versions:
+  - version: v0.1.0
+    status: active
+    notes: Initial context builder agent for feasibility.
